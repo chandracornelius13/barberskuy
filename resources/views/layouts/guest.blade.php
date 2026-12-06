@@ -1,30 +1,48 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ config('app.name', 'Barberskuy') }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+<body class="bg-[#09090b] font-['Inter'] text-zinc-300 antialiased">
+    <div class="grid min-h-screen lg:grid-cols-2">
 
-        <!-- Fonts
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" /> -->
+        {{-- KIRI: foto + teks di bagian bawah (hanya layar besar) --}}
+        <aside class="relative hidden lg:block">
+            <img src="{{ asset('images/login.jpg') }}" alt="" class="absolute inset-0 h-full w-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/50 to-transparent"></div>
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+            <div class="relative flex h-full flex-col justify-end p-11">
+                <a href="{{ url('/') }}" class="flex items-center gap-2.5">
+                    <img src="{{ asset('images/logo.png') }}" alt="Barberskuy" class="h-9 w-auto">
+                    <span class="font-['Poppins'] text-[15px] font-semibold text-white">Barberskuy<span class="text-[#C9A55C]">.</span></span>
                 </a>
-            </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+                <h2 class="mt-5 max-w-[360px] font-['Poppins'] text-[32px] font-medium leading-[1.2] text-white">
+                    Satu sistem untuk pelanggan, barber, dan pemilik cabang.
+                </h2>
+                <p class="mt-4 max-w-[330px] text-[12px] leading-relaxed text-zinc-400">
+                    Kelola booking, layanan, pembayaran, dan laporan pendapatan dari satu dashboard.
+                </p>
+            </div>
+        </aside>
+
+        {{-- KANAN: form di tengah --}}
+        <main class="flex items-center justify-center px-6 py-12">
+            <div class="w-full max-w-[346px]">
+
+                {{-- Logo kecil, hanya tampil di HP/tablet --}}
+                <a href="{{ url('/') }}" class="mb-10 flex items-center gap-2.5 lg:hidden">
+                    <img src="{{ asset('images/logo.png') }}" alt="Barberskuy" class="h-9 w-auto">
+                    <span class="font-['Poppins'] text-[17px] font-semibold text-white">Barberskuy<span class="text-[#C9A55C]">.</span></span>
+                </a>
+
                 {{ $slot }}
             </div>
-        </div>
-    </body>
+        </main>
+    </div>
+</body>
 </html>

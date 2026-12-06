@@ -66,10 +66,6 @@
 
             <div class="{{ $container }} relative grid items-center gap-14 py-14 sm:py-20 lg:grid-cols-2 lg:gap-12 lg:py-[72px]">
                 <div>
-                    <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-400">
-                        <span class="h-1.5 w-1.5 rounded-full bg-[#C9A55C]"></span> Premium Barbershop
-                    </span>
-
                     <h1 class="mt-7 font-['Poppins'] text-[44px] font-semibold leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-[64px]">
                         Gaya rapi,<br><span class="text-[#C9A55C]">tanpa antre.</span>
                     </h1>
@@ -104,7 +100,7 @@
 
                 <div class="relative pb-5">
                     <div class="aspect-[4/5] overflow-hidden rounded-[28px] border border-white/10 bg-[#111113] sm:aspect-[4/3] lg:aspect-auto lg:h-[487px]">
-                        <img src="{{ asset('images/hero.jpg') }}" alt="Barber sedang merapikan jenggot pelanggan" class="h-full w-full object-cover">
+                        <img src="{{ asset('images/hero.png') }}" alt="Barber sedang merapikan jenggot pelanggan" class="h-full w-full object-cover">
                     </div>
 
                     @if ($stats['review_count'] > 0)
@@ -201,7 +197,7 @@
             <div class="{{ $container }} grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
                 <div class="relative">
                     <div class="aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-[#111113] lg:h-[342px] lg:aspect-auto">
-                        <img src="{{ asset('images/about.jpg') }}" alt="Interior Barberskuy" class="h-full w-full object-cover" loading="lazy">
+                        <img src="{{ asset('images/about.png') }}" alt="Interior Barberskuy" class="h-full w-full object-cover" loading="lazy">
                     </div>
                     <div class="absolute -top-3 right-3 rounded-xl border border-white/10 bg-[#111113] px-4 py-2.5 text-center sm:-right-4 sm:-top-4">
                         <p class="text-[9px] uppercase tracking-[0.2em] text-zinc-500">Sejak</p>
@@ -279,7 +275,7 @@
         <div class="{{ $container }}">
             <div class="grid gap-10 md:grid-cols-2">
                 <div>
-                    <img src="{{ asset('images/logo.png') }}" alt="Barberskuy" class="h-[88px] w-auto">
+                    <img src="{{ asset('images/logo-footer.png') }}" alt="Barberskuy" class="h-[88px] w-auto">
                     <p class="mt-5 max-w-[280px] text-[13px] leading-relaxed text-zinc-400">
                         Sistem manajemen barbershop untuk pelanggan, barber, dan pemilik cabang.
                     </p>
