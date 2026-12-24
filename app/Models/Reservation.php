@@ -149,4 +149,30 @@ class Reservation extends Model
 
         return null;
     }
-}
+
+    /**
+     * Daftar jam mulai yang masih kosong untuk barber di tanggal tertentu.
+     *
+     * @return list<string>  contoh: ['09:00', '09:30', '10:30']
+     */
+    public static function availableSlots(Barber $barber, string $date, int $minutes, int $step = 30): array
+    {
+        $slots = [];
+        $cursor = Carbon::parse($date.' '.$barber->start_time);
+        $closing = Carbon::parse($date.' '.$barber->end_time);
+    
+        while ($cursor->copy()->addMinutes($minutes)->lte($closing)) {
+            $isFree = ! $cursor->isPast()
+                && static::slotProblem($barber->id, $date, $cursor->format('H:i'), $minutes) === null;
+    
+            if ($isFree) {
+                $slots[] = $cursor->format('H:i');
+            }
+    
+            $cursor->addMinutes($step);
+        }
+    
+        return $slots;
+    }
+    }
+    
