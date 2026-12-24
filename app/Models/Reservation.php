@@ -104,4 +104,49 @@ class Reservation extends Model
             'end_time' => Carbon::parse($this->start_time)->addMinutes($minutes)->format('H:i:s'),
         ]);
     }
+
+    /**
+     * Cek apakah slot waktu bisa dipakai. Mengembalikan pesan masalah, atau null kalau aman.
+     */
+    public static function slotProblem(
+        int $barberId,
+        string $date,
+        string $start,
+        int $minutes,
+        ?int $ignoreId = null,
+    ): ?string {
+        $startAt = Carbon::parse($start);
+        $endAt = $startAt->copy()->addMinutes($minutes);
+
+        if (! $endAt->isSameDay($startAt)) {
+            return 'Durasi layanan melewati tengah malam.';
+        }
+
+        $startTime = $startAt->format('H:i:s');
+        $endTime = $endAt->format('H:i:s');
+
+        // 1) Harus di dalam jam kerja barber.
+        $barber = Barber::find($barberId);
+
+        if ($barber && ($startTime < $barber->start_time || $endTime > $barber->end_time)) {
+            return 'Di luar jam kerja barber ('.substr($barber->start_time, 0, 5).' - '.substr($barber->end_time, 0, 5).').';
+        }
+
+        // 2) Tidak boleh tumpang tindih dengan reservasi lain milik barber yang sama.
+        $conflict = static::query()
+            ->where('barber_id', $barberId)
+            ->whereDate('reservation_date', $date)
+            ->where('status', '!=', self::STATUS_CANCELLED)
+            ->when($ignoreId, fn ($query) => $query->where('id', '!=', $ignoreId))
+            ->where('start_time', '<', $endTime)
+            ->where('end_time', '>', $startTime)
+            ->first();
+
+        if ($conflict) {
+            return 'Bentrok dengan reservasi '.$conflict->customer_name
+                .' ('.substr($conflict->start_time, 0, 5).' - '.substr($conflict->end_time, 0, 5).').';
+        }
+
+        return null;
+    }
 }

@@ -29,4 +29,11 @@ class CreateReservation extends CreateRecord
     {
         $this->record->recalculate();
     }
+
+    protected function beforeCreate(): void
+    {
+        if (! ReservationResource::slotIsFree($this->data)) {
+            $this->halt();
+        }
+    }
 }

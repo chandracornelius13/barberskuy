@@ -25,4 +25,11 @@ class EditReservation extends EditRecord
     {
         $this->record->recalculate();
     }
+
+    protected function beforeSave(): void
+    {
+        if (! ReservationResource::slotIsFree($this->data, $this->record->id)) {
+            $this->halt();
+        }
+    }
 }

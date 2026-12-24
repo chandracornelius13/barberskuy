@@ -35,7 +35,12 @@
             </nav>
 
             <div class="hidden items-center gap-6 md:flex">
-                <a href="{{ route('login') }}" class="text-[13px] text-zinc-400 transition hover:text-white">Login</a>
+                <!-- <a href="{{ route('login') }}" class="text-[13px] text-zinc-400 transition hover:text-white">Login</a> -->
+                @auth
+                    <a href="{{ auth()->user()->isStaff() ? url('/admin') : route('dashboard') }}" class="text-[13px] text-zinc-400 transition hover:text-white">Dashboard</a>
+                @else
+                    <a href="{{ route('login') }}" class="text-[13px] text-zinc-400 transition hover:text-white">Login</a>
+                @endauth
                 <a href="#" class="rounded-full bg-[#C9A55C] px-5 py-2.5 text-[13px] font-medium text-black transition hover:bg-[#d8b873]">Booking Sekarang</a>
             </div>
 
@@ -52,7 +57,12 @@
                 <a @click="open = false" href="#barber" class="rounded-lg px-3 py-2.5 text-zinc-300 hover:bg-white/5">Barber</a>
                 <a @click="open = false" href="#tentang" class="rounded-lg px-3 py-2.5 text-zinc-300 hover:bg-white/5">Tentang</a>
                 <div class="mt-3 flex items-center gap-3">
-                    <a href="{{ route('login') }}" class="flex-1 rounded-full border border-white/10 py-2.5 text-center text-zinc-200">Login</a>
+                    <!-- <a href="{{ route('login') }}" class="flex-1 rounded-full border border-white/10 py-2.5 text-center text-zinc-200">Login</a> -->
+                    @auth
+                        <a href="{{ auth()->user()->isStaff() ? url('/admin') : route('dashboard') }}" class="flex-1 rounded-full border border-white/10 py-2.5 text-center text-zinc-200">Dashboard</a>
+                    @else
+                        <a href="{{ route('login') }}" class="flex-1 rounded-full border border-white/10 py-2.5 text-center text-zinc-200">Login</a>
+                    @endauth
                     <a href="#" class="flex-1 rounded-full bg-[#C9A55C] py-2.5 text-center font-medium text-black">Booking Sekarang</a>
                 </div>
             </div>

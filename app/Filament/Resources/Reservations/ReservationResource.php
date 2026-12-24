@@ -18,6 +18,8 @@ use Filament\Tables\Table;
 use UnitEnum;
 use App\Filament\Resources\Reservations\RelationManagers\PaymentsRelationManager;
 use Illuminate\Database\Eloquent\Builder;
+use App\Models\Service;
+use Filament\Notifications\Notification;
 
 class ReservationResource extends Resource
 {
@@ -80,5 +82,40 @@ class ReservationResource extends Resource
             'view' => ViewReservation::route('/{record}'),
             'edit' => EditReservation::route('/{record}/edit'),
         ];
+    }
+
+    /**
+     * Dipanggil dari halaman tambah dan ubah. Mengembalikan false (dan menampilkan
+     * notifikasi) kalau jadwalnya tidak bisa dipakai.
+     */
+    public static function slotIsFree(array $state, ?int $ignoreId = null): bool
+    {
+        // Reservasi yang dibatalkan tidak memakai slot, jadi tidak perlu dicek.
+        if (($state['status'] ?? null) === Reservation::STATUS_CANCELLED) {
+            return true;
+        }
+    
+        $serviceIds = collect($state['details'] ?? [])->pluck('service_id')->filter();
+        $minutes = (int) Service::whereIn('id', $serviceIds)->sum('duration_minutes');
+    
+        $problem = Reservation::slotProblem(
+            (int) $state['barber_id'],
+            (string) $state['reservation_date'],
+            (string) $state['start_time'],
+            $minutes,
+            $ignoreId,
+        );
+    
+        if ($problem) {
+            Notification::make()
+                ->title('Jadwal tidak tersedia')
+                ->body($problem)
+                ->danger()
+                ->send();
+    
+            return false;
+        }
+    
+        return true;
     }
 }
