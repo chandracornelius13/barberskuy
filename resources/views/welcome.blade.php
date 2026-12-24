@@ -312,7 +312,7 @@
             </div>
 
             <div class="mt-12 border-t border-white/10 py-6 text-[11px] text-zinc-500">
-                © {{ date('Y') }} Barberskuy. Prototype sistem informasi barbershop.
+                © {{ date('Y') }} Barberskuy. Barbershop Knowlage & Utility.
             </div>
         </div>
     </footer>

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
 
 class Reservation extends Model
 {
@@ -17,6 +18,18 @@ class Reservation extends Model
     public const STATUS_CONFIRMED = 'confirmed';
     public const STATUS_COMPLETED = 'completed';
     public const STATUS_CANCELLED = 'cancelled';
+
+    public const STATUS_LABELS = [
+        self::STATUS_PENDING => 'Menunggu',
+        self::STATUS_CONFIRMED => 'Dikonfirmasi',
+        self::STATUS_COMPLETED => 'Selesai',
+        self::STATUS_CANCELLED => 'Batal',
+    ];
+
+    public const TYPE_LABELS = [
+        self::TYPE_ONLINE => 'Online',
+        self::TYPE_WALK_IN => 'Walk-in',
+    ];
 
     protected $fillable = [
         'branch_id',
@@ -74,5 +87,21 @@ class Reservation extends Model
     public function review(): HasOne
     {
         return $this->hasOne(Review::class);
+    }
+
+    /**
+    * Hitung ulang total harga dan jam selesai dari layanan yang dipesan.
+    */
+    public function recalculate(): void
+    {
+        $this->load('details.service');
+
+        $total = $this->details->sum('price');
+        $minutes = $this->details->sum(fn ($detail) => $detail->service->duration_minutes ?? 0);
+
+        $this->update([
+            'total_price' => $total,
+            'end_time' => Carbon::parse($this->start_time)->addMinutes($minutes)->format('H:i:s'),
+        ]);
     }
 }
