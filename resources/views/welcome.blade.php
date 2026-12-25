@@ -41,7 +41,7 @@
                 @else
                     <a href="{{ route('login') }}" class="text-[13px] text-zinc-400 transition hover:text-white">Login</a>
                 @endauth
-                <a href="#" class="rounded-full bg-[#C9A55C] px-5 py-2.5 text-[13px] font-medium text-black transition hover:bg-[#d8b873]">Booking Sekarang</a>
+                <a href="{{ route('booking.create') }}" class="rounded-full bg-[#C9A55C] px-5 py-2.5 text-[13px] font-medium text-black transition hover:bg-[#d8b873]">Booking Sekarang</a>
             </div>
 
             <button @click="open = !open" class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-zinc-300 md:hidden" aria-label="Menu">
@@ -63,7 +63,7 @@
                     @else
                         <a href="{{ route('login') }}" class="flex-1 rounded-full border border-white/10 py-2.5 text-center text-zinc-200">Login</a>
                     @endauth
-                    <a href="#" class="flex-1 rounded-full bg-[#C9A55C] py-2.5 text-center font-medium text-black">Booking Sekarang</a>
+                    <a href="{{ route('booking.create') }}" class="flex-1 rounded-full bg-[#C9A55C] py-2.5 text-center font-medium text-black">Booking Sekarang</a>
                 </div>
             </div>
         </div>
@@ -85,7 +85,7 @@
                     </p>
 
                     <div class="mt-9 flex flex-wrap items-center gap-3">
-                        <a href="#" class="inline-flex items-center gap-2.5 rounded-full bg-[#C9A55C] px-6 py-3.5 text-[13px] font-medium text-black transition hover:bg-[#d8b873]">
+                        <a href="{{ route('booking.create') }}" class="inline-flex items-center gap-2.5 rounded-full bg-[#C9A55C] px-6 py-3.5 text-[13px] font-medium text-black transition hover:bg-[#d8b873]">
                             Booking Sekarang
                             <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 12 12"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l6-6M4 3h5v5"/></svg>
                         </a>
@@ -153,7 +153,7 @@
                             <p class="mb-6 mt-2.5 text-[13px] leading-relaxed text-zinc-400">{{ $service->description }}</p>
                             <div class="mt-auto flex items-center justify-between border-t border-white/10 pt-5">
                                 <span class="text-[15px] font-medium text-[#C9A55C]">Rp{{ number_format($service->price, 0, ',', '.') }}</span>
-                                <a href="#" class="text-[12px] text-zinc-400 transition hover:text-white">Booking →</a>
+                                <a href="{{ route('booking.create') }}" class="text-[12px] text-zinc-400 transition hover:text-white">Booking →</a>
                             </div>
                         </div>
                     @empty
@@ -306,8 +306,8 @@
                         <ul class="mt-5 space-y-3 text-zinc-200">
                             <li><a href="{{ route('login') }}" class="hover:text-[#C9A55C]">Login</a></li>
                             <li><a href="{{ route('register') }}" class="hover:text-[#C9A55C]">Daftar</a></li>
-                            <li><a href="#" class="hover:text-[#C9A55C]">Booking</a></li>
-                            <li><a href="#" class="hover:text-[#C9A55C]">My Booking</a></li>
+                            <li><a href="{{ route('booking.create') }}" class="hover:text-[#C9A55C]">Booking</a></li>
+                            <li><a href="{{ route('booking.create') }}" class="hover:text-[#C9A55C]">My Booking</a></li>
                         </ul>
                     </div>
                     <div>
