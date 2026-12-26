@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Illuminate\Validation\Rule;
 
 class BookingController extends Controller
 {
@@ -53,6 +54,7 @@ class BookingController extends Controller
             'services.*' => ['integer', 'exists:services,id'],
             'date' => ['required', 'date', 'after_or_equal:today'],
             'start_time' => ['required', 'date_format:H:i'],
+            'payment_option' => ['required', Rule::in([Reservation::PAY_CASH, Reservation::PAY_ONLINE])],
         ]);
 
         // Barber harus aktif dan benar-benar bekerja di cabang yang dipilih.
@@ -91,6 +93,7 @@ class BookingController extends Controller
                 'start_time' => $data['start_time'],
                 'end_time' => $data['start_time'],
                 'status' => Reservation::STATUS_PENDING,
+                'payment_option' => $data['payment_option'],
                 'total_price' => 0,
             ]);
 

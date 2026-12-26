@@ -31,6 +31,14 @@ class Reservation extends Model
         self::TYPE_WALK_IN => 'Walk-in',
     ];
 
+    public const PAY_CASH = 'cash';
+    public const PAY_ONLINE = 'online';
+
+    public const PAYMENT_OPTION_LABELS = [
+        self::PAY_CASH => 'Bayar di tempat',
+        self::PAY_ONLINE => 'Bayar online',
+    ];
+
     protected $fillable = [
         'branch_id',
         'customer_id',
@@ -41,6 +49,7 @@ class Reservation extends Model
         'start_time',
         'end_time',
         'status',
+        'payment_option',
         'total_price',
     ];
 

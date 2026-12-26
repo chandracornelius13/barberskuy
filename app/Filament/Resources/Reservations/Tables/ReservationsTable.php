@@ -55,6 +55,11 @@ class ReservationsTable
                         default => 'gray',
                     }),
 
+                TextColumn::make('payment_option')
+                    ->label('Pembayaran')
+                    ->badge()
+                    ->formatStateUsing(fn ($state) => Reservation::PAYMENT_OPTION_LABELS[$state] ?? $state),    
+
                 TextColumn::make('total_price')
                     ->label('Total')
                     ->money('IDR', locale: 'id', decimalPlaces: 0)

@@ -53,6 +53,10 @@ class ReservationInfolist
                         default => 'gray',
                     }),
 
+                TextEntry::make('payment_option')
+                    ->label('Metode pembayaran')
+                    ->formatStateUsing(fn ($state) => Reservation::PAYMENT_OPTION_LABELS[$state] ?? $state),    
+
                 TextEntry::make('total_price')
                     ->label('Total harga')
                     ->money('IDR', locale: 'id', decimalPlaces: 0),

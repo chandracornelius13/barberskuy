@@ -33,6 +33,12 @@ class ReservationForm
                     ->default(Reservation::STATUS_PENDING)
                     ->required(),
 
+                Select::make('payment_option')
+                    ->label('Metode pembayaran')
+                    ->options(Reservation::PAYMENT_OPTION_LABELS)
+                    ->default(Reservation::PAY_CASH)
+                    ->required(),    
+
                 Select::make('branch_id')
                     ->label('Cabang')
                     ->relationship('branch', 'name', fn ($query) => $query->where('is_active', true))

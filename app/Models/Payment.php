@@ -10,6 +10,7 @@ class Payment extends Model
     public const METHOD_CASH = 'cash';
     public const METHOD_QRIS = 'qris';
     public const METHOD_TRANSFER = 'transfer';
+    public const METHOD_ONLINE = 'online';
 
     public const STATUS_PENDING = 'pending';
     public const STATUS_PAID = 'paid';
@@ -20,6 +21,7 @@ class Payment extends Model
         self::METHOD_CASH => 'Tunai',
         self::METHOD_QRIS => 'QRIS',
         self::METHOD_TRANSFER => 'Transfer',
+        self::METHOD_ONLINE => 'Online (Midtrans)',
     ];
 
     public const STATUS_LABELS = [
@@ -37,6 +39,9 @@ class Payment extends Model
         'status',
         'paid_at',
         'receipt_number',
+        'order_id',
+        'snap_token',
+        'gateway_payload',
     ];
 
     protected function casts(): array
@@ -44,6 +49,7 @@ class Payment extends Model
         return [
             'amount' => 'integer',
             'paid_at' => 'datetime',
+            'gateway_payload' => 'array',
         ];
     }
 

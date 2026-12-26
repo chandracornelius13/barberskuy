@@ -10,6 +10,7 @@
                  date: '{{ old('date') }}',
                  start_time: '{{ old('start_time') }}',
                  services: @js(array_map('intval', old('services', []))),
+                 payment_option: '{{ old('payment_option', 'cash') }}',
              },
          })"
          x-init="init()">
@@ -108,6 +109,24 @@
                 </div>
             </section>
 
+            {{-- 5. Metode pembayaran --}}
+            <section>
+                <h2 class="mb-3 font-semibold text-[#C9A55C]">5. Metode pembayaran</h2>
+                <div class="grid gap-3 sm:grid-cols-2">
+                    @foreach ([
+                        'cash' => ['Bayar di tempat', 'Bayar langsung di barbershop setelah selesai.'],
+                        'online' => ['Bayar online', 'QRIS, transfer bank (VA), atau e-wallet lewat Midtrans.'],
+                    ] as $value => [$label, $desc])
+                        <label class="cursor-pointer rounded-xl border p-4 transition"
+                               :class="paymentOption === '{{ $value }}' ? 'border-[#C9A55C] bg-[#C9A55C]/10' : 'border-white/10 bg-[#111113] hover:border-white/30'">
+                            <input type="radio" name="payment_option" value="{{ $value }}" class="sr-only" x-model="paymentOption">
+                            <p class="font-medium text-white">{{ $label }}</p>
+                            <p class="mt-1 text-xs text-zinc-400">{{ $desc }}</p>
+                        </label>
+                    @endforeach
+                </div>
+            </section>
+
             {{-- Ringkasan --}}
             <section class="rounded-xl border border-white/10 bg-[#111113] p-5">
                 <div class="flex justify-between text-sm text-zinc-400">
@@ -134,6 +153,7 @@
                 selected: cfg.old.services,
                 date: cfg.old.date,
                 time: cfg.old.start_time,
+                paymentOption: cfg.old.payment_option,
                 slots: [],
                 loading: false,
                 searched: false,

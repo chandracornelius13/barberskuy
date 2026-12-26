@@ -5,6 +5,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PaymentController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -20,6 +21,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/booking/slots', [BookingController::class, 'slots'])->name('booking.slots');
     Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
     Route::get('/my-booking', [BookingController::class, 'index'])->name('booking.index');
+    Route::post('/booking/{reservation}/pay', [PaymentController::class, 'pay'])->name('booking.pay');
 });
 
 require __DIR__.'/auth.php';
